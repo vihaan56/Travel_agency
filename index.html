@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TWU Travel website demo</title>
+<meta name="claude:search" content="Website demo for a Delhi travel agency, TWU Travel. Visitors plan a trip in three short steps, filter holiday packages by place, budget and length, open a day-by-day plan with a price estimate, and continue on WhatsApp. Bright blue and yellow travel landing page over a Thailand beach photo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style>
+:root{--blue:#1f4f9e;--deep:#12336b;--ink:#13233f;--soft:#4d5b74;--sun:#fbdc3c;--line:#d5deec;--sky:#e6f0fd;--wa:#0f7a43}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px;line-height:1.2}
+p{margin:0}img{display:block;max-width:100%}a{color:inherit}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.band{padding-block:clamp(48px,7vw,88px)}
+.lead{font-size:17px;color:var(--soft);max-width:60ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border:0;border-radius:10px;font-weight:700;text-decoration:none;background:var(--sun);color:var(--ink);text-align:center}
+.btn:hover{background:#ffe768}.btn.wa{background:var(--wa);color:#fff}.btn.wa:hover{background:#0b6336}
+.btn.line{background:#fff;box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue)}.btn.line:hover{background:var(--sky)}
+.btn svg,.ic{width:20px;height:20px;flex:none}
+.note{background:var(--deep);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:26px;min-height:72px}
+header img{width:132px;height:auto}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:6px}
+.tel{font-weight:700;text-decoration:none;color:var(--blue);white-space:nowrap}
+
+.hero{position:relative;isolation:isolate;background:#1766c4}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 60%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,rgba(9,42,102,.82),rgba(9,42,102,.45) 42%,rgba(9,42,102,0) 66%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:48px;align-items:center;padding-block:44px;min-height:640px}
+.say{color:#fff}.say h1{font-size:clamp(36px,4.6vw,58px);max-width:11em}
+.say p{font-size:19px;max-width:32ch;margin-top:18px}
+.say ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px;font-weight:600}
+.say li{display:flex;gap:10px;align-items:center}.say .ic{color:var(--sun)}
+.plan{background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(6,28,70,.32);overflow:hidden}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--sky)}
+.tabs button{border:0;background:none;min-height:52px;font-weight:700;color:var(--blue)}
+.tabs [aria-selected=true]{background:#fff;color:var(--ink);box-shadow:inset 0 4px var(--sun)}
+.pane{padding:22px;min-height:392px;display:flex;flex-direction:column;gap:16px}
+[data-s]{display:contents}[hidden]{display:none!important}
+.pane h2{font-size:25px}.bar{height:6px;border-radius:9px;background:var(--sky);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);transition:width .25s}
+fieldset{border:0;padding:0;margin:0}legend,label.f{font-weight:600;font-size:15px;padding:0;margin-bottom:6px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chips span{display:flex;align-items:center;min-height:44px;padding:6px 15px;border:1.5px solid var(--line);border-radius:10px;font-weight:600;background:#fff}
+.chips input:hover+span{border-color:var(--blue)}
+.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}.chips input:focus-visible+span{outline:3px solid #ff9d00;outline-offset:2px}
+.in{width:100%;min-height:48px;border:1.5px solid #9fb0ca;border-radius:10px;padding:8px 12px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{display:flex;align-items:center;border:1.5px solid #9fb0ca;border-radius:10px;overflow:hidden}
+.step button{width:46px;height:45px;border:0;background:var(--sky);font-size:22px;color:var(--blue)}.step output{flex:1;text-align:center;font-weight:700}
+.match{background:#fff8d6;border-radius:10px;padding:10px 14px;font-size:15px}
+.go{margin-top:auto;display:flex;gap:10px}.go .btn:last-child{flex:1}
+.err{color:#b3201b;font-weight:600;font-size:14px;margin-top:5px}.small{font-size:14px;color:var(--soft)}
+
+.trust{background:var(--sun)}
+.trust .w{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 28px;padding-block:20px}
+.trust b{display:block;font:800 20px/1.2 "Red Hat Display",sans-serif}.trust span{font-size:15px}
+
+.filters{display:flex;flex-wrap:wrap;gap:18px 34px;margin:28px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.card .ph{position:relative;aspect-ratio:16/10;overflow:hidden}.card img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.card:hover img{transform:scale(1.04)}
+.ph span{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:7px;padding:3px 10px;font-weight:700;font-size:14px}
+.card>div:last-child{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card p{color:var(--soft);font-size:15px}
+.price{margin-top:auto;padding-top:8px;font-size:14px;color:var(--soft)}.price b{font:800 26px/1.1 "Red Hat Display",sans-serif;color:var(--ink)}
+.acts{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:6px}.acts .wa{padding-inline:14px}
+.none{grid-column:1/-1;background:var(--sky);border-radius:14px;padding:34px;text-align:center}.none .btn{margin-top:16px}
+
+.how{background:var(--blue);color:#fff}.how .lead{color:#dbe8ff}
+.how ol{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.how li{border-top:4px solid var(--sun);padding-top:16px}.how li p{color:#dbe8ff;margin-top:8px}
+.pay{margin-top:44px;background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:34px;align-items:center}
+.pay h3{font-size:26px}.pay .small{margin-top:8px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin:9px 0;font-size:15px}
+.row i{display:block;font-style:normal;font-weight:800;background:var(--sky);border-radius:8px;overflow:hidden}.row i b{display:block;background:var(--sun);padding:8px 12px;border-radius:8px}
+
+.serv{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:26px}
+.serv a{display:grid;grid-template-columns:30px 1fr;gap:4px 14px;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}
+.serv a:hover b{color:var(--blue);text-decoration:underline;text-underline-offset:4px}.serv svg{width:28px;height:28px;color:var(--blue);grid-row:span 2}.serv b{font-size:18px}.serv span{color:var(--soft);font-size:15px;grid-column:2}
+
+.rev{background:var(--sky)}.rev .g{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:26px;margin-top:30px}
+blockquote{margin:0;background:#fff;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:16px}
+blockquote:first-child{background:var(--deep);color:#fff;grid-row:span 2;font-size:21px;line-height:1.45;justify-content:space-between}
+blockquote footer{font-weight:700;font-size:16px}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{font-weight:700;font-size:17px;padding:16px 34px 16px 0;cursor:pointer;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:10px;font-size:26px;font-weight:500;color:var(--blue)}details[open] summary::after{content:"–"}
+details p{padding:0 34px 18px 0;color:var(--soft)}
+.last{position:relative;isolation:isolate;color:#fff;background:var(--deep)}.last>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.last::after{content:"";position:absolute;inset:0;background:rgba(10,30,68,.68);z-index:-1}
+.last .w{padding-block:clamp(60px,9vw,120px);text-align:center}.last p{font-size:18px;margin:14px auto 26px;max-width:46ch}
+.last .b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.foot{background:#fff;padding-block:44px 34px;font-size:15px}.foot .w{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px}
+.foot img{width:150px;height:auto;margin-bottom:14px}.foot b{display:block;margin-bottom:8px}.foot a{display:block;padding:5px 0;text-decoration:none;color:var(--soft)}.foot a:hover{text-decoration:underline}
+.foot .end{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px}
+.dock{display:none}
+dialog{border:0;padding:0;border-radius:16px;width:min(880px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink)}dialog::backdrop{background:rgba(9,28,64,.7)}
+.top{position:relative;height:220px}.top img{width:100%;height:100%;object-fit:cover}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:24px;line-height:1}
+.det{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;padding:26px}
+.det h2{font-size:30px}.days{list-style:none;margin:18px 0 0;padding:0}.days li{position:relative;padding:0 0 16px 28px}
+.days li::before{content:"";position:absolute;left:3px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px var(--blue)}
+.days li:not(:last-child)::after{content:"";position:absolute;left:7.5px;top:24px;bottom:-4px;width:2px;background:var(--line)}
+.days b{display:block;font-size:14px;color:var(--blue)}
+.box{background:var(--sky);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;align-self:start}
+.tot{font:800 32px/1.1 "Red Hat Display",sans-serif}.box .step{background:#fff}
+.inc{margin:16px 0 0;padding-left:18px;color:var(--soft)}
+@media(max-width:1020px){nav{display:none}header .tel{margin-left:auto}.hero .w{grid-template-columns:1fr minmax(0,390px);gap:26px}.grid{grid-template-columns:1fr 1fr}.trust .w{grid-template-columns:1fr 1fr}.rev .g{grid-template-columns:1fr 1fr}blockquote:first-child{grid-column:1/-1;grid-row:auto}.serv{grid-template-columns:1fr 1fr}.foot .w{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){body{padding-bottom:68px}
+.hero .w{grid-template-columns:1fr;padding-block:30px 26px;gap:24px;min-height:0}.hero>img{height:430px;object-position:42% 50%}.hero::after{height:430px;background:linear-gradient(rgba(9,42,102,.72),rgba(9,42,102,.35))}.hero{background:var(--blue)}
+.say ul{display:none}.say p{font-size:17px;margin-top:12px}.pane{padding:18px;min-height:0}
+header .w{min-height:62px}header img{width:112px}header .btn{display:none}
+.grid,.how ol,.pay,.faq,.det{grid-template-columns:1fr}.faq{gap:22px}.how ol{gap:22px}
+.rev .g{grid-template-columns:1fr}.serv{grid-template-columns:1fr}
+.row{grid-template-columns:112px 1fr}
+.dock{position:fixed;z-index:30;inset:auto 0 0;display:grid;grid-template-columns:auto auto 1fr;gap:8px;padding:8px 12px;background:#fff;border-top:1px solid var(--line)}.dock .btn{padding:8px 14px}
+.top{height:170px}.det{padding:20px}}
+@media(max-width:440px){.trust .w{gap:14px}.trust b{font-size:18px}.foot .w{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.2-4A8.5 8.5 0 1 1 8.300 19z"/><path fill="currentColor" d="M9.300 7.600c-1.600 1-.6 4 1.500 6s4.700 2.600 5.500 1.100l-2-1.500-1 .8c-1.100-.4-2.200-1.600-2.500-2.500l.8-.9z"/></symbol>
+<symbol id="ph" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M4 13l5 5L20 6"/></symbol>
+</defs></svg>
+<div class="note">Design demo for TWU Travel. Forms here don't send anything.</div>
+<header><div class="w">
+<a href="#top"><img src="img/logo.png" alt="TWU Travel home" width="576" height="220"></a>
+<nav aria-label="Main"><a href="#trips">Holidays</a><a href="#how">How it works</a><a href="#services">Flights and visa</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
+<a class="tel" href="tel:+919643913139">+91 96439 13139</a>
+<a class="btn" href="#plan">Get a free plan</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><img src="img/hero.jpg" alt="Longtail boats on a white beach near Krabi, Thailand" width="1280" height="718">
+<div class="w">
+<div class="say"><h1>Your whole holiday, planned by one team in Delhi</h1>
+<p>Flights, hotels, transfers, sightseeing and visa. Tell us the trip and we build the plan around your budget.</p>
+<ul><li><svg class="ic"><use href="#ok"/></svg>IATA-accredited agency</li><li><svg class="ic"><use href="#ok"/></svg>Plans changed to fit you, free to ask</li><li><svg class="ic"><use href="#ok"/></svg>Support on call and WhatsApp, 24/7</li></ul></div>
+
+<div class="plan" id="plan">
+<div class="tabs" role="tablist"><button role="tab" id="tH" aria-selected="true" aria-controls="pH">Plan a holiday</button><button role="tab" id="tF" aria-selected="false" aria-controls="pF">Search flights</button></div>
+<form class="pane" id="pH" role="tabpanel" aria-labelledby="tH" novalidate>
+<div class="bar" role="progressbar" aria-label="Form progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" id="bar"><i style="width:33%"></i></div>
+<div data-s="1"><h2 tabindex="-1">Where do you want to go?</h2><fieldset><legend class="small">Pick one. You can change it later.</legend><div class="chips" id="dest"></div></fieldset></div>
+<div data-s="2" hidden><h2 tabindex="-1">When, and how many of you?</h2>
+<div><label class="f" for="month">Travel month</label><select class="in" id="month"></select></div>
+<div class="two"><div><span class="f" style="font-weight:600;font-size:15px">Adults</span><div class="step" data-n="adults"><button type="button" aria-label="Fewer adults">−</button><output>2</output><button type="button" aria-label="More adults">+</button></div></div><div><span class="f" style="font-weight:600;font-size:15px">Children</span><div class="step" data-n="kids"><button type="button" aria-label="Fewer children">−</button><output>0</output><button type="button" aria-label="More children">+</button></div></div></div>
+<fieldset><legend>Budget per person</legend><div class="chips" id="bud"></div></fieldset></div>
+<div data-s="3" hidden><h2 tabindex="-1">Where should we send your plan?</h2>
+<div><label class="f" for="name">Your name</label><input class="in" id="name" autocomplete="name"><div class="err" id="eN" role="alert"></div></div>
+<div><label class="f" for="mobile">Mobile number (WhatsApp)</label><input class="in" id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number"><div class="err" id="eM" role="alert"></div></div>
+<p class="small">Used only to send and discuss this trip.</p></div>
+<div data-s="4" hidden><h2 tabindex="-1" id="doneH">Your trip request is ready</h2><p id="sum"></p>
+<a class="btn wa" id="doneW" href="#"><svg><use href="#wa"/></svg>Continue on WhatsApp</a><p class="small">In this demo nothing has been sent. On the live site the request also reaches the TWU team's inbox.</p></div>
+<div class="match" id="match" aria-live="polite"></div>
+<div class="go"><button type="button" class="btn line" id="back" hidden>Back</button><button class="btn" id="next">Next: dates and people</button></div>
+</form>
+<div class="pane" id="pF" role="tabpanel" aria-labelledby="tF" hidden>
+<h2>Find a flight</h2>
+<div class="two"><div><label class="f" for="from">From</label><select class="in" id="from"></select></div><div><label class="f" for="to">To</label><select class="in" id="to"></select></div></div>
+<div><label class="f" for="date">Departure</label><input class="in" type="date" id="date"></div>
+<div class="two"><div><label class="f" for="pax">Adults</label><select class="in" id="pax"><option>1<option>2<option>3<option>4<option>5<option>6<option>7<option>8<option>9</select></div><div><label class="f" for="cls">Class</label><select class="in" id="cls"><option value="ECONOMY">Economy<option value="Business">Business</select></div></div>
+<div class="err" id="eF" role="alert"></div>
+<div class="go"><a class="btn" id="fly" href="#">See live fares</a></div>
+<p class="small">Opens today's TWU Travel flight search. Ten or more people? <a href="https://twutravel.com/group-enquiry">Ask for a group fare</a>.</p>
+</div></div>
+</div></section>
+
+<section class="trust" aria-label="Why trust TWU Travel"><div class="w"><div><b>IATA accredited</b><span>Tickets issued by a recognised agency</span></div><div><b>Udyam registered</b><span>An Indian travel business in Rohini, Delhi</span></div><div><b>600+ packages</b><span>India and abroad, private or group</span></div><div><b>One contact</b><span>Flights, stay, visa and transfers together</span></div></div></section>
+
+<section class="band" id="trips"><div class="w"><h2>Holidays with the price up front</h2><p class="lead">Every card shows the starting price, the length and what you get. Open one for the day-by-day plan.</p>
+<div class="filters" id="filters"></div><div class="grid" id="cards" aria-live="polite"></div>
+<p class="small" style="margin-top:20px">Starting prices per person as listed on twutravel.com on 30 December 2026. They change with dates and hotel. Airfare is extra unless your quote includes it.</p></div></section>
+
+<section class="how band" id="how"><div class="w"><h2>From first message to boarding pass</h2>
+<ol><li><h3>Tell us the trip</h3><p>Place, month, people and budget. It takes three short steps.</p></li><li><h3>Get a plan and shape it</h3><p>We send hotels, sightseeing and a price. Swap anything until it suits you.</p></li><li><h3>Book and travel</h3><p>Pay by UPI, card or net banking. We stay on call while you're away.</p></li></ol>
+<div class="pay"><div><h3>Book early and hold your trip with 25%</h3><p class="small">Share of the package cost due at booking, from TWU's package payment terms. Some group tours have their own terms.</p></div>
+<div><div class="row"><span>30+ days before</span><i><b style="width:25%">25%</b></i></div><div class="row"><span>20 to 29 days</span><i><b style="width:50%">50%</b></i></div><div class="row"><span>19 days or less</span><i><b style="width:100%">100%</b></i></div></div></div></div></section>
+
+<section class="band" id="services"><div class="w"><h2>Need only one part of the trip?</h2><div class="serv" id="serv"></div></div></section>
+
+<section class="rev band" id="reviews"><div class="w"><h2>Travellers on planning with TWU</h2><div class="g">
+<blockquote>“My family and I have booked all our travel, domestic and international with them and are extremely satisfied.”<footer>Saloni Jain</footer></blockquote>
+<blockquote>“The way the company guided and assisted me with booking tickets, a good hotel, visa, etc., was truly very helpful.”<footer>Rajesh Goswami, Singapore trip</footer></blockquote>
+<blockquote>“Had a great experience overall!!”<footer>Mehak Malhotra, Rishikesh holiday</footer></blockquote>
+<blockquote>“They ensured we had a great time on our trip and are very cooperative.”<footer>Rohini Aggarwal</footer></blockquote>
+<blockquote>“Really happy with the great service and support from Travel With Us for a fantastic holiday.”<footer>Sandeep Bhatnagar</footer></blockquote></div>
+<p class="small" style="margin-top:18px">Excerpts from reviews on twutravel.com.</p></div></section>
+
+<section class="band" id="faq"><div class="w faq"><div><h2>Before you ask</h2><p class="lead">Something else on your mind? Message us and a person will answer.</p><p style="margin-top:20px"><a class="btn wa" data-wa="Hi TWU Travel, I have a question."><svg><use href="#wa"/></svg>Ask on WhatsApp</a></p></div>
+<div><details open><summary>Can I change the package?</summary><p>Yes. Hotels, sightseeing, number of nights and transfers can be adjusted to your budget and travel style. Send the trip you like and tell us what to change.</p></details>
+<details><summary>Are flights included in the price?</summary><p>The starting prices shown are for the land package, so airfare is usually extra. We can add flights and quote one total.</p></details>
+<details><summary>How can I pay?</summary><p>Credit card, debit card, UPI, net banking and other secure online options.</p></details>
+<details><summary>Do you help with visas?</summary><p>Yes, for tourist, business, student, work and medical visas. What you need depends on your destination and nationality, so check before you book.</p></details>
+<details><summary>What if I need to cancel?</summary><p>Charges depend on the airline, hotel and how close you are to departure. See the <a href="https://twutravel.com/cancellation-policy">cancellation policy</a> or ask us before you pay.</p></details></div></div></section>
+
+<section class="last"><img src="img/bali.jpg" alt="" loading="lazy"><div class="w"><h2>Where are you going next?</h2><p>Give us a place and a budget. We'll come back with a plan you can change.</p><div class="b"><a class="btn" href="#plan">Get a free plan</a><a class="btn wa" data-wa="Hi TWU Travel, please help me plan a holiday."><svg><use href="#wa"/></svg>WhatsApp us</a></div></div></section>
+</main>
+
+<footer class="foot"><div class="w"><div><img src="img/logo.png" alt="TWU Travel" width="576" height="220"><p>54, 3rd Floor, Panchsheel Enclave, Pocket-11A, Sector-23, Rohini, Delhi 110085</p></div>
+<div><b>Talk to us</b><a href="tel:+919643913139">+91 96439 13139</a><a href="mailto:info@twutravel.com">info@twutravel.com</a><a href="https://www.instagram.com/twu.travel/">Instagram</a><a href="https://www.youtube.com/@twutravelwith_us/">YouTube</a></div>
+<div><b>Book</b><a href="#trips">Holidays</a><a href="https://twutravel.com/hotel">Hotels</a><a href="https://twutravel.com/bus">Bus</a><a href="https://twutravel.com/find-booking">Find my booking</a></div>
+<div><b>Policies</b><a href="https://twutravel.com/terms-and-conditions">Terms</a><a href="https://twutravel.com/privacy-policy">Privacy</a><a href="https://twutravel.com/cancellation-policy">Cancellation</a><a href="https://twutravel.com/refund-policy">Refunds</a></div>
+<p class="end small">© 2026 TWU Travel (Travel With Us)</p></div></footer>
+
+<div class="dock"><a class="btn line" href="tel:+919643913139" aria-label="Call TWU Travel"><svg><use href="#ph"/></svg></a><a class="btn wa" data-wa="Hi TWU Travel, please help me plan a holiday." aria-label="WhatsApp TWU Travel"><svg><use href="#wa"/></svg></a><a class="btn" href="#plan">Get a free plan</a></div>
+<dialog id="dlg" aria-labelledby="dT"></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const wa=t=>'https://wa.me/919643913139?text='+encodeURIComponent(t);
+const icon=n=>`<svg><use href="#${n}"/></svg>`;
+const T=[
+{id:'krabi',d:'Thailand',t:'Krabi and Phuket',n:4,p:24000,ab:1,s:'Four-island longtail tour and a Phi Phi speedboat day',days:['Land in Phuket, transfer to Krabi','Four-island tour by longtail boat','Drive from Krabi to Phuket','Phi Phi Islands by speedboat, with lunch','Fly home from Phuket'],inc:['3 or 4-star hotels with breakfast','Private airport and city transfers','Both island tours']},
+{id:'kashmir',d:'Kashmir',t:'Srinagar at a glance',n:3,p:10077,s:'Two hotel nights and one on a houseboat',days:['Arrive in Srinagar, city sightseeing','Day trip to Pahalgam','Gulmarg by day, houseboat by night','Depart from Srinagar'],inc:['Breakfast and dinner daily','Mughal Gardens and Shankaracharya Temple','Tolls, parking and driver costs']},
+{id:'kerala',d:'Kerala',t:'Kerala Funventure',n:5,p:23891,s:'Munnar tea hills, Thekkady and Kovalam beaches',days:['Cochin to Munnar past two waterfalls','Munnar sightseeing','Munnar to Thekkady and Periyar','Thekkady to Kovalam','Full day in Kovalam','Depart from Trivandrum'],inc:['Daily breakfast','Private tours and transfers','Spice plantation visit']},
+{id:'pattaya',d:'Thailand',t:'Pattaya and Bangkok',n:4,p:14000,ab:1,s:'Coral Island, temples and three nights by the sea',days:['Land in Bangkok, transfer to Pattaya','Half-day Coral Island tour','Free day in Pattaya','To Bangkok, with a city and temple tour','Fly home from Bangkok'],inc:['3 or 4-star hotels','Coral Island tour','Airport transfers']},
+{id:'rajasthan',d:'Rajasthan',t:'Golden Triangle of Rajasthan',n:5,p:22000,s:'Jaipur, Jodhpur and Jaisalmer by road',days:['Arrive in Jaipur, Hawa Mahal and City Palace','Amer, Jaigarh and Nahargarh forts','Jaipur to Jodhpur, Mehrangarh Fort','Jodhpur to Jaisalmer','Jaisalmer sightseeing','Return to Jodhpur and depart'],inc:['Hotels or camps with breakfast','Private vehicle and driver','Pick-up and drop']},
+{id:'goa',d:'Goa',t:'Goa beach getaway',n:3,p:8717,s:'North and South Goa with a beach resort stay',days:['Arrive and check in','North Goa: Calangute, Baga, Fort Aguada','South Goa: Old Goa churches, Dona Paula','Depart from Goa'],inc:['3-star beach resort with breakfast','Private AC car transfers','Two full sightseeing days']},
+{id:'dubai',d:'Dubai',t:'Arabian Days and Desert Nights',n:5,p:47434,ab:1,s:'Desert safari, Burj Khalifa and a marina cruise',days:['Arrive in Dubai','City tour and desert safari','Dubai Mall, aquarium and Burj Khalifa','Miracle Garden and Global Village','Marina dhow cruise','Fly home'],inc:['Daily breakfast','Burj Khalifa 124th floor','Tours and transfers']},
+{id:'bali',d:'Bali',t:'Bali: The Honeymoon Edit',n:6,p:68480,ab:1,s:'Private pool villa, Nusa Penida and a beach dinner',days:['Arrive, candlelight dinner on the beach','Nusa Penida island day','Uluwatu and the Kecak dance','Water sports and a Balinese spa','Handara Gate and Ulun Danu Temple','Ubud, rice terraces and the Bali swing','Fly home'],inc:['Private pool villa stay','Two-hour spa session','Island and temple tours']},
+{id:'paris',d:'Europe',t:'Glimpses of Europe',n:8,p:299750,ab:1,s:'Group tour from Paris to Zurich in nine days',days:['Arrive in Paris','Eiffel Tower and a Seine cruise','Louvre, Montmartre and Sacré-Cœur','Brussels, then on to Amsterdam','Keukenhof or Madurodam, canal cruise','Cologne, Black Forest and Rhine Falls','Mt. Titlis and Lucerne','Interlaken, Jungfraujoch optional','Fly home from Zurich'],inc:['Eiffel Tower second level','Mt. Titlis cable car','Louvre entry']}];
+const alt={krabi:'Longtail boats below limestone cliffs in Krabi',kashmir:'Shikara boats on Dal Lake',kerala:'Tea gardens in Munnar at sunrise',pattaya:'Pattaya bay at sunset',rajasthan:'Jaisalmer fort at dusk',goa:'Anjuna beach from above',dubai:'Museum of the Future in Dubai',bali:'Ulun Danu temple on the lake in Bali',paris:'Eiffel Tower and river boats'};
+document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
+
+// planner
+const st={step:1,dest:'',month:'',adults:2,kids:0,bud:'0',name:'',mobile:''};
+const radio=(n,arr,v)=>arr.map(([k,l])=>`<label><input type="radio" name="${n}" value="${k}"${k===v?' checked':''}><span>${l}</span></label>`).join('');
+const dests=['Goa','Kashmir','Kerala','Rajasthan','Thailand','Bali','Dubai','Europe'];
+$('dest').innerHTML=radio('dest',[...dests.map(x=>[x,x]),['Not sure yet','Not sure yet']],'');
+$('bud').innerHTML=radio('bud',[['0','Any'],['15000','Up to ₹15k'],['25000','Up to ₹25k'],['50000','Up to ₹50k']],'0');
+const now=new Date();
+$('month').innerHTML='<option value="">I\'m flexible</option>'+Array.from({length:10},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()+i,1);return `<option>${d.toLocaleString('en-IN',{month:'long',year:'numeric'})}</option>`}).join('');
+const people=()=>st.adults+(st.adults>1?' adults':' adult')+(st.kids?`, ${st.kids} ${st.kids>1?'children':'child'}`:'');
+const fits=()=>T.filter(t=>(!dests.includes(st.dest)||t.d===st.dest)&&(st.bud==='0'||t.p<=+st.bud));
+const msg=()=>`Hi TWU Travel, I'm ${st.name}. Please plan a trip.\nDestination: ${st.dest}\nMonth: ${st.month||'Flexible'}\nTravellers: ${people()}\nBudget per person: ${st.bud==='0'?'Open':'up to '+inr(+st.bud)}`;
+const draw=focus=>{
+ document.querySelectorAll('#pH [data-s]').forEach(e=>e.hidden=+e.dataset.s!==st.step);
+ $('bar').setAttribute('aria-valuenow',Math.min(st.step,3));$('bar').firstElementChild.style.width=Math.min(st.step,3)*33.34+'%';
+ $('back').hidden=st.step===1;$('back').textContent=st.step===4?'Edit request':'Back';$('next').hidden=st.step===4;
+ $('next').textContent=['Next: dates and people','Next: where to send it','Get my free plan'][st.step-1]||'';
+ const m=fits(),low=m.length&&Math.min(...m.map(t=>t.p));
+ $('match').hidden=st.step>2||!st.dest;
+ $('match').textContent=m.length?`${st.dest==='Not sure yet'?'Trips':st.dest} from ${inr(low)} per person, before airfare.`:'Nothing listed at that budget yet. Send the request and ask for a custom plan.';
+ document.querySelectorAll('#pH .step').forEach(s=>s.querySelector('output').textContent=st[s.dataset.n]);
+ document.querySelectorAll('[name=dest]').forEach(r=>r.checked=r.value===st.dest);document.querySelectorAll('[name=bud]').forEach(r=>r.checked=r.value===st.bud);
+ $('month').value=st.month;$('name').value=st.name;$('mobile').value=st.mobile;
+ if(st.step===4){$('sum').textContent=`${st.name}, here's what we have: ${st.dest==='Not sure yet'?'destination open':st.dest}, ${st.month||'flexible dates'}, ${people()}, ${st.bud==='0'?'open budget':'up to '+inr(+st.bud)+' per person'}.`;$('doneW').href=wa(msg())}
+ if(focus)document.querySelector(`#pH [data-s="${st.step}"] h2`).focus({preventScroll:true});
+};
+$('dest').addEventListener('change',e=>{st.dest=e.target.value;$('match').style.color='';draw()});
+$('bud').addEventListener('change',e=>{st.bud=e.target.value;draw()});
+$('month').addEventListener('change',e=>st.month=e.target.value);
+$('name').addEventListener('input',e=>{st.name=e.target.value;$('eN').textContent=''});
+$('mobile').addEventListener('input',e=>{st.mobile=e.target.value;$('eM').textContent=''});
+document.querySelectorAll('#pH .step').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=s.dataset.n,up=b===s.lastElementChild;st[k]=Math.max(k==='adults'?1:0,Math.min(20,st[k]+(up?1:-1)));draw()}));
+$('back').addEventListener('click',()=>{st.step=st.step===4?1:st.step-1;draw(1)});
+$('pH').addEventListener('submit',e=>{e.preventDefault();
+ if(st.step===1&&!st.dest){$('match').hidden=false;$('match').textContent='Pick a place, or choose “Not sure yet”.';return}
+ if(st.step===3){const n=st.name.trim(),m=st.mobile.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
+  $('eN').textContent=n?'':'Add your name so we know who to ask for.';$('eM').textContent=/^[6-9]\d{9}$/.test(m)?'':'Enter a 10-digit Indian mobile number.';
+  if(!n)return $('name').focus();if($('eM').textContent)return $('mobile').focus();}
+ if(st.step<4){st.step++;draw(1)}});
+const tab=f=>{$('tF').setAttribute('aria-selected',f);$('tH').setAttribute('aria-selected',!f);$('pF').hidden=!f;$('pH').hidden=f};
+$('tF').addEventListener('click',()=>tab(true));$('tH').addEventListener('click',()=>tab(false));
+const startPlan=d=>{st.dest=d||st.dest;st.step=d?2:1;tab(false);draw();$('plan').scrollIntoView({block:'center'})};
+document.querySelectorAll('a[href="#plan"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();startPlan()}));
+
+// flights: hands over to the current live search
+const C=[['DEL-DELHI','India','Delhi'],['BOM-MUMBAI','India','Mumbai'],['HYD-HYDERABAD','India','Hyderabad'],['MAA-CHENNAI','India','Chennai'],['CCU-KOLKATA','India','Kolkata'],['GOI-Goa (South)','India','Goa'],['DXB-Dubai','United Arab Emirates','Dubai'],['SIN-Singapore','Singapore','Singapore'],['BKK-Bangkok','Thailand','Bangkok'],['DPS-Denpasar Bali','Indonesia','Bali'],['KUL-Kuala Lumpur','Malaysia','Kuala Lumpur'],['LHR-London','United Kingdom','London'],['KTM-Kathmandu','Nepal','Kathmandu']];
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+$('from').innerHTML=$('to').innerHTML=C.map((c,i)=>`<option value="${i}">${c[2]}</option>`).join('');$('to').value=6;
+$('date').min=iso(now);$('date').value=iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()+21));
+const fly=()=>{const a=C[$('from').value],b=C[$('to').value],same=a===b,ok=!same&&$('date').value>=iso(now);
+ $('eF').textContent=same?'Choose two different cities.':ok?'':'Choose a date from today onwards.';
+ const q={tripType:'one-way',fromcitydesti:a[0],fromContry:a[1],tocitydesti:b[0],toContry:b[1],journeyDateOne:$('date').value.split('-').reverse().join('-'),journeyDateRound:'',ADT:$('pax').value,CHD:0,INF:0,travel_class:$('cls').value};
+ if(ok)$('fly').href='https://twutravel.com/flight/search?'+Object.entries(q).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');else $('fly').removeAttribute('href')};
+['from','to','date','pax','cls'].forEach(i=>$(i).addEventListener('change',fly));fly();
+
+// trips
+const F={w:'all',b:'0',n:'any'};
+$('filters').innerHTML=[['Where','w',[['all','All'],['in','India'],['ab','Abroad']]],['Budget per person','b',[['0','Any'],['15000','Up to ₹15k'],['25000','Up to ₹25k'],['50000','Up to ₹50k']]],['Length','n',[['any','Any'],['s','3 to 4 nights'],['l','5 or more']]]].map(([l,k,a])=>`<fieldset><legend>${l}</legend><div class="chips">${radio(k,a,F[k])}</div></fieldset>`).join('');
+const cards=()=>{const L=T.filter(t=>(F.w==='all'||(F.w==='ab')===!!t.ab)&&(F.b==='0'||t.p<=+F.b)&&(F.n==='any'||(F.n==='s')===(t.n<5)));
+ $('cards').innerHTML=L.map(t=>`<article class="card"><div class="ph"><img src="img/${t.id}.jpg" alt="${alt[t.id]}" loading="lazy" width="637" height="396"><span>${t.n} nights, ${t.n+1} days</span></div><div><h3>${t.t}</h3><p>${t.s}</p><div class="price">From <b>${inr(t.p)}</b> per person</div><div class="acts"><button class="btn" data-open="${t.id}">See the plan</button><a class="btn wa" aria-label="Ask about ${t.t} on WhatsApp" href="${wa(`Hi TWU Travel, I'm interested in ${t.t} (${t.n} nights, from ${inr(t.p)} per person).`)}">${icon('wa')}</a></div></div></article>`).join('')||'<div class="none"><h3>No listed trip fits all three</h3><p>Loosen a filter, or ask for a custom plan at your budget.</p><button class="btn" data-plan>Get a custom plan</button></div>'};
+$('filters').addEventListener('change',e=>{F[e.target.name]=e.target.value;cards()});cards();
+let cur,pax=2;
+const box=()=>{$('dN').textContent=pax;$('dTot').textContent=inr(cur.p*pax);$('dW').href=wa(`Hi TWU Travel, please send a quote for ${cur.t} (${cur.n} nights) for ${pax} ${pax>1?'people':'person'}.`)};
+$('cards').addEventListener('click',e=>{if(e.target.closest('[data-plan]'))return startPlan();const b=e.target.closest('[data-open]');if(!b)return;cur=T.find(t=>t.id===b.dataset.open);pax=2;
+ $('dlg').innerHTML=`<div class="top"><img src="img/${cur.id}.jpg" alt="${alt[cur.id]}"><button class="x" aria-label="Close">×</button></div><div class="det"><div><h2 id="dT">${cur.t}</h2><p class="lead">${cur.s}</p><ol class="days">${cur.days.map((d,i)=>`<li><b>Day ${i+1}</b>${d}</li>`).join('')}</ol></div><div class="box"><div>From ${inr(cur.p)} per person</div><div><div style="font-weight:600;margin-bottom:6px">Travellers</div><div class="step"><button aria-label="Fewer travellers">−</button><output id="dN"></output><button aria-label="More travellers">+</button></div></div><div><div class="small">Estimated starting total</div><div class="tot" id="dTot"></div><div class="small">Before airfare. Final price depends on dates.</div></div><button class="btn" data-q>Get this plan for my dates</button><a class="btn wa" id="dW">${icon('wa')}Ask on WhatsApp</a><div><b>Included</b><ul class="inc" style="margin-top:6px">${cur.inc.map(i=>`<li>${i}</li>`).join('')}</ul></div></div></div>`;box();$('dlg').showModal();$('dlg').scrollTop=0});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')||e.target.closest('.x'))return $('dlg').close();
+ if(e.target.closest('[data-q]')){$('dlg').close();st.adults=pax;return startPlan(cur.d)}
+ const b=e.target.closest('.step button');if(b){pax=Math.max(1,Math.min(20,pax+(b===b.parentElement.lastElementChild?1:-1)));box()}});
+
+const S=[['Flights','Domestic and international fares, live','https://twutravel.com/','M3 13l18-8-6 16-4-7z'],['Visa help','Tourist, business, student and more','https://twutravel.com/visa','M5 3h14v18H5zM9 17h6M12 7a3 3 0 1 0 .01 0'],['Hotels','Stays in India and worldwide','https://twutravel.com/hotel','M4 21V4h10v17M14 10h6v11M8 8h2M8 12h2M8 16h2M2 21h20'],['Group booking','Fares for ten or more people','https://twutravel.com/group-enquiry','M8 11a3 3 0 1 0-.01 0M16 11a3 3 0 1 0-.01 0M2 20c0-4 3-6 6-6s6 2 6 6M15 14c4 0 7 2 7 6'],['Bus and train','Seats and ticket enquiries across India','https://twutravel.com/bus','M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8 14h.01M16 14h.01'],['Cabs','Airport drops and outstation cars','https://twutravel.com/cab-enquiry','M3 16v-4l3-6h12l3 6v4zM3 12h18M7 16v3M17 16v3']];
+$('serv').innerHTML=S.map(([t,s,u,d])=>`<a href="${u}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg><b>${t}</b><span>${s}</span></a>`).join('');
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st}));
+const boot=d=>{Object.assign(st,d||{});draw()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body></html>
